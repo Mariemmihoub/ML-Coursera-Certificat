@@ -76,3 +76,67 @@ a = np.array([1, 2, 3, 4])
 # multiply a by a scalar
 b = 5 * a 
 print(f"b = 5 * a : {b}")
+
+# Vector dot product : (also called the scalar product or inner product) is an operation that takes two equal-length vectors and returns a single number (scalar).
+
+#Using a loop
+
+def my_dot(a,b):
+    x=0
+    for i in range(a.shape[0]):
+        x += a[i]*b[i]
+    return x
+    
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+result = my_dot(a, b)  # result = 1*4 + 2*5 + 3*6 = 32 a scalar value.
+print(f"my_dot(a, b) = {result}") 
+
+
+# Using np.dot
+a = np.array([1, 2, 3,4])
+b=np.array([-1,4,3,2])
+c=np.dot(a, b)
+print(f"np.dot(a, b) = {c}")
+
+#The Need for Speed: vector vs for loop
+
+np.random.seed(1)
+a = np.random.rand(10000000)
+b = np.random.rand(10000000)
+
+tic = time.time()
+c = np.dot(a, b)
+toc = time.time()
+
+print(f"np.dot(a, b) =  {c:.4f}")
+print(f"Vectorized version duration: {1000*(toc-tic):.4f} ms ")
+
+tic = time.time()
+c = my_dot(a,b)
+toc = time.time()
+
+print(f"my_dot(a, b) =  {c:.4f}")
+print(f"loop version duration: {1000*(toc-tic):.4f} ms ")
+
+del(a);del(b)  #remove these big arrays from memory
+
+#Matrice :  are two dimensional arrays
+# Matrix Creation: The same functions that created 1-D vectors will create 2-D or n-D arrays.
+
+a=np.zeros((1, 5)); 
+print(f"np.zeros((1, 5)): {a}, a.shape: {a.shape}")
+
+a=np.zeros((2, 1));
+print(f"np.zeros((2, 1)): {a}, a.shape: {a.shape}")
+
+a = np.random.random_sample((1, 1))  
+print(f"a shape = {a.shape}, a = {a}") 
+
+#vector indexing operations on matrices
+a = np.arange(6).reshape(-1, 2)   #reshape is a convenient way to create matrices
+print(f"a.shape: {a.shape}, \na= {a}")
+
+print(f"\na[2,0].shape:   {a[2, 0].shape}, a[2,0] = {a[2, 0]},     type(a[2,0]) = {type(a[2, 0])} Accessing an element returns a scalar\n")
+
+print(f"a[2].shape:   {a[2].shape}, a[2]   = {a[2]}, type(a[2])   = {type(a[2])}")
