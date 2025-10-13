@@ -47,3 +47,32 @@ print(f"c = {c}")
 
 c=a[-3:];
 print(f"c = {c}")
+
+#  Single vector operations
+a=np.array([1,2,3,4]);
+print(f"a = {a}")
+
+b = -a;
+print(f"b = -a = {b}")
+
+b=np.sum(a);
+print(f"b = np.sum(a) = {b}")
+
+b = np.mean(a);
+print(f"b = np.mean(a) = {b}")
+
+b=a**2;
+print(f"b = a**2 = {b}")
+
+# Vector Vector element-wise operations : Most of the NumPy arithmetic, logical and comparison operations apply to vectors.
+
+a=np.array([1,2,3,4]);
+b=np.array([-1,-2,3,4]);
+print(f"Binary operations work elements wise: {a + b}")
+
+# Scalar Vector operations
+a = np.array([1, 2, 3, 4])
+
+# multiply a by a scalar
+b = 5 * a 
+print(f"b = 5 * a : {b}")
